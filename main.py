@@ -41,6 +41,10 @@ def main() -> None:
     assert len(LINE.split()) <= 25, "entry must be at most 25 words"
     assert "\n" not in LINE, "entry must be a single line"
     assert LINE == LINE.strip(), "entry must not carry stray whitespace"
+    # Exactly one sentence: a single terminal full stop, no other
+    # sentence-ending punctuation hiding a second sentence.
+    assert LINE.count(".") == 1 and LINE.endswith("."), "entry must be exactly one sentence"
+    assert not any(c in LINE for c in "?!;"), "entry must be exactly one sentence"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     path = os.path.join(OUTPUT_DIR, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
